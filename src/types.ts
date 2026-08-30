@@ -1,3 +1,5 @@
+export type LeadStatus = "NEW" | "CONTACTED";
+
 export type Lead = {
   id: string;
   sourceMessageId: string;
@@ -5,7 +7,7 @@ export type Lead = {
   quantity: number;
   material: string | null;
   budget: number | null;
-  status: string;
+  status: LeadStatus;
   createdAt: string;
 };
 
@@ -17,4 +19,19 @@ export type Message = {
   subject: string;
   body: string;
   createdAt: string;
+};
+
+export type ExtractionResult = {
+  product?: string;
+  quantity?: number | null;
+  material?: string | null;
+  budget?: number | null;
+};
+
+export type CreateLeadInput = {
+  sourceMessageId: string;
+  product: string;
+  quantity: number;
+  material: string | null;
+  budget: number | null;
 };
